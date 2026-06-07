@@ -1,0 +1,29 @@
+# orbit.conf — claude-orbit project configuration
+#
+# Place this file in the project directory before running `orbit start`.
+# Supported locations (first match wins):
+#   ./orbit.conf
+#   ./.orbit/orbit.conf
+#
+# All keys are optional; omit any to use the default.
+
+# MODE: the AI coding tool to use inside the container.
+# Valid values: opencode (default), claude
+# The corresponding base image must have been built first:
+#   opencode -> run: ./setup_claude_orbit.sh              (builds opencode-orbit-base)
+#   claude   -> run: ./setup_claude_orbit.sh --mode claude (builds claude-orbit-base)
+# To switch modes, update this value and run: orbit start --new
+# MODE = opencode
+
+# DOCKERFILE: path to a project-specific Dockerfile, relative to this file.
+# orbit start builds image `orbit-<dirname>-image` from it before creating
+# the container. The first line must be FROM <base-image> matching the MODE:
+#   opencode mode -> FROM opencode-orbit-base
+#   claude mode   -> FROM claude-orbit-base
+# Leave commented out to use the base image unchanged.
+# DOCKERFILE = ./Dockerfile.orbit
+
+# DOMAINS: comma-separated list of outbound domains the container is allowed
+# to reach. All other outbound traffic is blocked by iptables inside the
+# container. Leave commented out for unrestricted network access.
+# DOMAINS = github.com, api.anthropic.com, registry.npmjs.org
